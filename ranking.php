@@ -8,11 +8,18 @@
 </head>
 <body>
     <?php 
-        ini_set('display_errors', 1);
-        ini_set('display_startup_errors', 1);
-        error_reporting(E_ALL);
-        $db = new mysqli('localhost', 'filip', '0104', 'Filmoteka');
 
+        //$db = new mysqli('localhost', 'filip', '0104', 'Filmoteka');
+        $host = getenv('DB_HOST') ?: 'localhost';
+        $user = getenv('DB_USER') ?: 'filip';
+        $pass = getenv('DB_PASS') ?: '0104';
+        $name = getenv('DB_NAME') ?: 'Filmoteka';
+        
+        $db = new mysqli($host, $user, $pass, $name);
+        if ($db->connect_error) {
+            die('Blad polaczenia z baza danych.');
+        }
+        $db->set_charset('utf8mb4');
         $username = 'uzytkowniku';
 
         $kwMoviePoster = "SELECT poster, title, rating, director FROM Filmy ORDER BY rating DESC";
