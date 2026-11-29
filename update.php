@@ -9,8 +9,17 @@
 <body>
     <?php 
     
-        $db = new mysqli('localhost', 'filip', '0104', 'Filmoteka');
-
+        //$db = new mysqli('localhost', 'filip', '0104', 'Filmoteka');
+        $host = getenv('DB_HOST') ?: 'localhost';
+        $user = getenv('DB_USER') ?: 'filip';
+        $pass = getenv('DB_PASS') ?: '0104';
+        $name = getenv('DB_NAME') ?: 'Filmoteka';
+        
+        $db = new mysqli($host, $user, $pass, $name);
+        if ($db->connect_error) {
+            die('Blad polaczenia z baza danych.');
+        }
+        $db->set_charset('utf8mb4');
         $username = 'uzytkowniku';
 
         if(isset($_POST['title'], $_POST['year'], $_POST['director'], $_POST['genre'], $_POST['duration'], $_POST['rating'], $_POST['descript'])){
